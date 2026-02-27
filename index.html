@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glinding Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#0e0e0e;
+    color:white;
+}
+
+/* NAVBAR */
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.4s;
+    z-index:1000;
+}
+
+header.scrolled{
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    padding:15px 8%;
+}
+
+.logo{
+    font-weight:700;
+    letter-spacing:3px;
+    font-size:18px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+    position:relative;
+}
+
+nav ul li a::after{
+    content:"";
+    width:0;
+    height:2px;
+    background:#c59d5f;
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero h1{
+    font-family:'Playfair Display', serif;
+    font-size:60px;
+    margin-bottom:20px;
+    animation:fadeDown 1.5s ease forwards;
+}
+
+.hero p{
+    font-weight:300;
+    margin-bottom:30px;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 0.5s;
+}
+
+.btn{
+    padding:14px 35px;
+    background:#c59d5f;
+    border:none;
+    cursor:pointer;
+    color:white;
+    letter-spacing:1px;
+    transition:0.4s;
+}
+
+.btn:hover{
+    background:white;
+    color:black;
+}
+
+/* STORY */
+.story{
+    padding:120px 8%;
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+}
+
+.story h2{
+    font-family:'Playfair Display', serif;
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.story p{
+    line-height:1.8;
+    font-weight:300;
+}
+
+/* PRODUCTS */
+.products{
+    padding:120px 8%;
+    background:#151515;
+}
+
+.products h2{
+    text-align:center;
+    margin-bottom:60px;
+    font-family:'Playfair Display', serif;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+}
+
+.card{
+    overflow:hidden;
+    border-radius:15px;
+    position:relative;
+}
+
+.card img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card-content{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:25px;
+    background:linear-gradient(transparent,rgba(0,0,0,0.9));
+}
+
+/* CTA */
+.cta{
+    padding:120px 8%;
+    text-align:center;
+}
+
+.cta h2{
+    font-family:'Playfair Display', serif;
+    margin-bottom:20px;
+}
+
+/* FOOTER */
+footer{
+    padding:40px;
+    text-align:center;
+    background:black;
+    font-size:14px;
+}
+
+/* ANIMATION */
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    nav ul{
+        position:absolute;
+        top:80px;
+        right:0;
+        background:black;
+        flex-direction:column;
+        width:220px;
+        display:none;
+    }
+
+    nav ul.active{
+        display:flex;
+    }
+
+    nav ul li{
+        margin:20px 0;
+        text-align:center;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header id="navbar">
+    <div class="logo">GLINDING</div>
+    <nav>
+        <ul id="menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#story">Story</a></li>
+            <li><a href="#products">Produk</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+        <div class="menu-toggle" id="toggle">☰</div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Rasa Yang Lahir Dari Perjuangan</h1>
+        <p>Dari jatuh, bangkit, hingga menjadi lebih kuat dari sebelumnya.</p>
+        <button class="btn">Eksplor Sekarang</button>
+    </div>
+</section>
+
+<section class="story" id="story">
+    <h2>Perjalanan Kami</h2>
+    <p>
+    Seperti biji kopi yang harus melalui proses panjang dan tekanan,
+    kami percaya bahwa setiap perjuangan membentuk karakter.
+    Glinding bukan hanya tentang rasa,
+    tetapi tentang cerita, proses, dan keberanian untuk bangkit.
+    </p>
+</section>
+
+<section class="products" id="products">
+    <h2>Signature Collection</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+            <div class="card-content">
+                <h3>Dark Roast Premium</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+            <div class="card-content">
+                <h3>Wine Process Series</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0">
+            <div class="card-content">
+                <h3>Limited Edition Blend</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta" id="contact">
+    <h2>Siap Menjadi Bagian Dari Cerita Ini?</h2>
+    <button class="btn">Hubungi Kami</button>
+</section>
+
+<footer>
+© 2026 Glinding Premium Experience
+</footer>
+
+<script>
+const navbar = document.getElementById("navbar");
+window.addEventListener("scroll", function(){
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
+});
+
+const toggle = document.getElementById("toggle");
+const menu = document.getElementById("menu");
+
+toggle.addEventListener("click", function(){
+    menu.classList.toggle("active");
+});
+</script>
+
+</body>
+</html>
