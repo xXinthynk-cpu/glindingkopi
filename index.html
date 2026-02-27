@@ -3,332 +3,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glinding Premium</title>
+<title>Glinding — Global Experience</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
-}
-
-body{
-    font-family:'Poppins', sans-serif;
-    background:#0e0e0e;
-    color:white;
-}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#0b0b0b;color:white;overflow-x:hidden;}
 
 /* NAVBAR */
 header{
-    position:fixed;
-    width:100%;
-    top:0;
-    left:0;
-    padding:25px 8%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    transition:0.4s;
-    z-index:1000;
+position:fixed;width:100%;top:0;left:0;
+padding:25px 8%;display:flex;
+justify-content:space-between;align-items:center;
+z-index:1000;transition:.4s;
 }
-
 header.scrolled{
-    background:rgba(0,0,0,0.7);
-    backdrop-filter:blur(10px);
-    padding:15px 8%;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(15px);
+padding:15px 8%;
 }
-
-.logo{
-    font-weight:700;
-    letter-spacing:3px;
-    font-size:18px;
-}
-
-nav ul{
-    display:flex;
-    list-style:none;
-}
-
-nav ul li{
-    margin-left:30px;
-}
-
-nav ul li a{
-    text-decoration:none;
-    color:white;
-    font-size:14px;
-    position:relative;
-}
-
-nav ul li a::after{
-    content:"";
-    width:0;
-    height:2px;
-    background:#c59d5f;
-    position:absolute;
-    left:0;
-    bottom:-5px;
-    transition:0.3s;
-}
-
-nav ul li a:hover::after{
-    width:100%;
-}
-
-.menu-toggle{
-    display:none;
-    font-size:24px;
-    cursor:pointer;
-}
+.logo{font-weight:600;letter-spacing:3px;}
+nav ul{display:flex;list-style:none;}
+nav ul li{margin-left:35px;}
+nav ul li a{text-decoration:none;color:white;font-size:14px;opacity:.8;transition:.3s;}
+nav ul li a:hover{opacity:1;color:#c59d5f;}
+.menu-toggle{display:none;font-size:24px;cursor:pointer;}
 
 /* HERO */
 .hero{
-    height:100vh;
-    background:
-    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
-    url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:0 20px;
+position:relative;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
+
+/* === GANTI GAMBAR HERO DI SINI === */
+.hero::before{
+content:"";
+position:absolute;
+width:100%;height:100%;
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.9)),
+url('assets/hero.jpg') center/cover no-repeat fixed;
+z-index:-1;
 }
 
 .hero h1{
-    font-family:'Playfair Display', serif;
-    font-size:60px;
-    margin-bottom:20px;
-    animation:fadeDown 1.5s ease forwards;
+font-family:'Playfair Display',serif;
+font-size:65px;
+margin-bottom:20px;
 }
-
-.hero p{
-    font-weight:300;
-    margin-bottom:30px;
-    opacity:0;
-    animation:fadeUp 1.5s ease forwards 0.5s;
-}
+.hero span{color:#c59d5f;}
+.hero p{max-width:600px;margin:auto;opacity:.8;margin-bottom:30px;}
 
 .btn{
-    padding:14px 35px;
-    background:#c59d5f;
-    border:none;
-    cursor:pointer;
-    color:white;
-    letter-spacing:1px;
-    transition:0.4s;
+padding:14px 40px;
+border:1px solid #c59d5f;
+background:transparent;
+color:#c59d5f;
+cursor:pointer;
+transition:.4s;
 }
+.btn:hover{background:#c59d5f;color:black;}
 
-.btn:hover{
-    background:white;
-    color:black;
-}
+/* SECTION */
+section{padding:120px 8%;}
 
 /* STORY */
-.story{
-    padding:120px 8%;
-    text-align:center;
-    max-width:900px;
-    margin:auto;
-}
+.story{text-align:center;max-width:900px;margin:auto;}
+.story h2{font-family:'Playfair Display',serif;font-size:38px;margin-bottom:30px;}
+.story p{line-height:1.9;opacity:.85;}
 
-.story h2{
-    font-family:'Playfair Display', serif;
-    font-size:36px;
-    margin-bottom:20px;
+/* INVESTOR STATS */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:40px;
+text-align:center;
+margin-top:60px;
 }
-
-.story p{
-    line-height:1.8;
-    font-weight:300;
-}
+.stat h3{font-size:40px;color:#c59d5f;}
+.stat p{opacity:.7;}
 
 /* PRODUCTS */
-.products{
-    padding:120px 8%;
-    background:#151515;
-}
-
-.products h2{
-    text-align:center;
-    margin-bottom:60px;
-    font-family:'Playfair Display', serif;
-}
+.products{background:#111;}
+.products h2{text-align:center;font-family:'Playfair Display',serif;margin-bottom:60px;}
 
 .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:50px;
 }
 
 .card{
-    overflow:hidden;
-    border-radius:15px;
-    position:relative;
+overflow:hidden;
+border-radius:18px;
+position:relative;
 }
-
 .card img{
-    width:100%;
-    height:350px;
-    object-fit:cover;
-    transition:0.6s;
+width:100%;
+height:400px;
+object-fit:cover;
+transition:.6s;
 }
-
-.card:hover img{
-    transform:scale(1.1);
-}
-
+.card:hover img{transform:scale(1.1);}
 .card-content{
-    position:absolute;
-    bottom:0;
-    width:100%;
-    padding:25px;
-    background:linear-gradient(transparent,rgba(0,0,0,0.9));
+position:absolute;
+bottom:0;
+width:100%;
+padding:30px;
+background:linear-gradient(transparent,rgba(0,0,0,.9));
 }
 
 /* CTA */
 .cta{
-    padding:120px 8%;
-    text-align:center;
+position:relative;
+text-align:center;
 }
 
-.cta h2{
-    font-family:'Playfair Display', serif;
-    margin-bottom:20px;
+/* === GANTI GAMBAR CTA DI SINI === */
+.cta::before{
+content:"";
+position:absolute;
+width:100%;height:100%;
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.9)),
+url('assets/cta.jpg') center/cover no-repeat fixed;
+z-index:-1;
 }
 
-/* FOOTER */
 footer{
-    padding:40px;
-    text-align:center;
-    background:black;
-    font-size:14px;
+text-align:center;
+padding:40px;
+background:black;
+font-size:14px;
+opacity:.7;
 }
 
-/* ANIMATION */
-@keyframes fadeDown{
-    from{opacity:0; transform:translateY(-40px);}
-    to{opacity:1; transform:translateY(0);}
-}
-
-@keyframes fadeUp{
-    from{opacity:0; transform:translateY(40px);}
-    to{opacity:1; transform:translateY(0);}
-}
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(60px);transition:1s;}
+.reveal.active{opacity:1;transform:translateY(0);}
 
 /* MOBILE */
 @media(max-width:768px){
-    nav ul{
-        position:absolute;
-        top:80px;
-        right:0;
-        background:black;
-        flex-direction:column;
-        width:220px;
-        display:none;
-    }
-
-    nav ul.active{
-        display:flex;
-    }
-
-    nav ul li{
-        margin:20px 0;
-        text-align:center;
-    }
-
-    .menu-toggle{
-        display:block;
-    }
-
-    .hero h1{
-        font-size:38px;
-    }
+nav ul{
+position:absolute;top:80px;right:0;
+background:black;flex-direction:column;
+width:220px;display:none;
+}
+nav ul.active{display:flex;}
+nav ul li{margin:20px 0;text-align:center;}
+.menu-toggle{display:block;}
+.hero h1{font-size:40px;}
+.card img{height:280px;}
 }
 </style>
 </head>
 <body>
 
 <header id="navbar">
-    <div class="logo">GLINDING</div>
-    <nav>
-        <ul id="menu">
-            <li><a href="#">Home</a></li>
-            <li><a href="#story">Story</a></li>
-            <li><a href="#products">Produk</a></li>
-            <li><a href="#contact">Kontak</a></li>
-        </ul>
-        <div class="menu-toggle" id="toggle">☰</div>
-    </nav>
+<div class="logo">GLINDING</div>
+<nav>
+<ul id="menu">
+<li><a href="#">Home</a></li>
+<li><a href="#story">Story</a></li>
+<li><a href="#products">Collection</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="menu-toggle" id="toggle">☰</div>
+</nav>
 </header>
 
 <section class="hero">
-    <div>
-        <h1>Rasa Yang Lahir Dari Perjuangan</h1>
-        <p>Dari jatuh, bangkit, hingga menjadi lebih kuat dari sebelumnya.</p>
-        <button class="btn">Eksplor Sekarang</button>
-    </div>
+<div class="reveal">
+<h1>Crafted From <span>Pressure</span></h1>
+<p>Bangkit dari proses. Tumbuh dari tekanan. Menjadi lebih kuat dari sebelumnya.</p>
+<button class="btn">Explore</button>
+</div>
 </section>
 
-<section class="story" id="story">
-    <h2>Perjalanan Kami</h2>
-    <p>
-    Seperti biji kopi yang harus melalui proses panjang dan tekanan,
-    kami percaya bahwa setiap perjuangan membentuk karakter.
-    Glinding bukan hanya tentang rasa,
-    tetapi tentang cerita, proses, dan keberanian untuk bangkit.
-    </p>
+<section class="story reveal" id="story">
+<h2>The Global Vision</h2>
+<p>
+Glinding adalah simbol perjalanan. Kami tidak lahir dari kemudahan,
+tetapi dari proses panjang yang membentuk kualitas.
+Kami hadir untuk mereka yang percaya bahwa tekanan
+adalah jalan menuju kekuatan.
+</p>
+
+<div class="stats">
+<div class="stat">
+<h3>5K+</h3>
+<p>Happy Customers</p>
+</div>
+<div class="stat">
+<h3>12+</h3>
+<p>City Distribution</p>
+</div>
+<div class="stat">
+<h3>98%</h3>
+<p>Positive Feedback</p>
+</div>
+</div>
 </section>
 
-<section class="products" id="products">
-    <h2>Signature Collection</h2>
-    <div class="grid">
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
-            <div class="card-content">
-                <h3>Dark Roast Premium</h3>
-            </div>
-        </div>
+<section class="products reveal" id="products">
+<h2>Signature Collection</h2>
+<div class="grid">
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
-            <div class="card-content">
-                <h3>Wine Process Series</h3>
-            </div>
-        </div>
+<!-- GANTI GAMBAR DI FOLDER ASSETS -->
+<div class="card">
+<img src="assets/product1.jpg">
+<div class="card-content"><h3>Dark Reserve</h3></div>
+</div>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0">
-            <div class="card-content">
-                <h3>Limited Edition Blend</h3>
-            </div>
-        </div>
-    </div>
+<div class="card">
+<img src="assets/product2.jpg">
+<div class="card-content"><h3>Wine Process Elite</h3></div>
+</div>
+
+<div class="card">
+<img src="assets/product3.jpg">
+<div class="card-content"><h3>Limited Artisan Blend</h3></div>
+</div>
+
+</div>
 </section>
 
-<section class="cta" id="contact">
-    <h2>Siap Menjadi Bagian Dari Cerita Ini?</h2>
-    <button class="btn">Hubungi Kami</button>
+<section class="cta reveal" id="contact">
+<h2>Become Part of The Journey</h2>
+<button class="btn">Contact Us</button>
 </section>
 
 <footer>
-© 2026 Glinding Premium Experience
+© 2026 Glinding — Global Crafted Experience
 </footer>
 
 <script>
-const navbar = document.getElementById("navbar");
-window.addEventListener("scroll", function(){
-    navbar.classList.toggle("scrolled", window.scrollY > 50);
+const navbar=document.getElementById("navbar");
+window.addEventListener("scroll",()=>{
+navbar.classList.toggle("scrolled",window.scrollY>50);
 });
 
-const toggle = document.getElementById("toggle");
-const menu = document.getElementById("menu");
-
-toggle.addEventListener("click", function(){
-    menu.classList.toggle("active");
+const toggle=document.getElementById("toggle");
+const menu=document.getElementById("menu");
+toggle.addEventListener("click",()=>{
+menu.classList.toggle("active");
 });
+
+/* Scroll Reveal */
+function reveal(){
+let reveals=document.querySelectorAll(".reveal");
+for(let i=0;i<reveals.length;i++){
+let windowHeight=window.innerHeight;
+let elementTop=reveals[i].getBoundingClientRect().top;
+if(elementTop<windowHeight-100){
+reveals[i].classList.add("active");
+}
+}
+}
+window.addEventListener("scroll",reveal);
 </script>
 
 </body>
